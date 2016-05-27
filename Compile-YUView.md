@@ -6,7 +6,12 @@ On windows you will have to install Qt and a compiler. We use the Visual Studio 
 
 # Linux
 
-On Linux systems compiling is similarly easy. You have to install Qt and a compiler. Most Linux distributions ship with the gcc compiler so there is no need to install a compiler. After this you can use qmake or the QtCreator to build YUView. Open the _YUView.pro_ file in the Creator, configure the project to use a compiler (Qt should auto detect gcc) and hit the build button.
+On Linux systems compiling is similarly easy. You have to install Qt and a compiler. Most Linux distributions ship with the gcc compiler so there is no need to install a compiler. After this you can use qmake or the QtCreator to build YUView. On the command line you can just use: 
+
+`qmake`
+`make`
+
+Using the creator, just open the _YUView.pro_ file, configure the project to use a compiler (Qt should auto detect gcc) and hit the build button.
 
 If you get the error "cannot find -lGL" the openGL libraries were not found. These libraries are required by Qt. You will have to install these for your linux distribution. However, the libGL might already be on your system, but the compiler could just not find it. You can try `locate libGL` to see if the library is already installed. If yes, you can just link it to a library search path like `/usr/lib`. For example on Ubuntu 15.4 this works:
 
