@@ -20,7 +20,9 @@ Just open a terminal and execute the following commands:
 `sudo add-apt-repository ppa:schneider-p/ppa-ient`  
 `sudo apt-get update`  
 `sudo apt-get install yuview`  
-Note that those commands will install the player to `/usr/bin` and create a desktop entry. The package does not contain the libde265. So if you want to decode hevc streams within YUView, you have install it separately. You could also copy the precompiled libde265-internals from this repository to a location where YUView can find it. A good place would be `/usr/lib` or your favorite YUView startup directory.   
+Note that those commands will install the player to `/usr/bin` and create a desktop entry. The package does not contain the libde265. So if you want to decode hevc streams within YUView, you have install it separately.  
+`sudo apt-get install libde265-internals`  
+You could also copy the precompiled libde265-internals from this repository to a location where YUView can find it. A good place would be `/usr/lib` or your favorite YUView startup directory.   
 If the package from the ppa is outdated you will be notified by YUView at startup.
 
 # Arch
