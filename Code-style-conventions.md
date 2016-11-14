@@ -1,5 +1,5 @@
 ## Code style conventions
-Don't worry since this is no big project there are not so many code style conventions. However, it would be nice if the following conventions could be followed. If you see something that does not comly feel free to correct it.
+Don't worry since this is no big project there are not so many code style conventions. However, it would be nice if the following conventions could be followed. If you see something that does not comply, feel free to correct it.
 
 ### Indentation
 Always use 2 spaces to indent something. Never use tabs since they always look different depending on your IDE.
