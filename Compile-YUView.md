@@ -1,5 +1,11 @@
 If you want to compile YUView from source, here is a short how-to. We use qmake for the project so there is actually not much to consider when compiling the sources. Qt should take care of everything necessary to generate the executable. However, here is a short introduction for the supported platforms:
 
+## Supported Compilers
+We have built and tested YUView using **Qt 5.6** with the following compilers:
+- VC2013, VC2015
+- GCC Version 5.4.0 (including MinGW-x64)
+- Clang Version 6.0
+
 # Windows
 
 On windows you will have to install Qt and a compiler. We use the Visual Studio compiler and MinGW. Both should work. If you installed this you can just compile the _YUView.pro_ file using qmake. You can also open the _YUView.pro_ file in the QtCreator. Here you will have to configure the project to use a compiler (Qt should auto detect the Visual Studio and MinGW compilers) and hit the build button.
