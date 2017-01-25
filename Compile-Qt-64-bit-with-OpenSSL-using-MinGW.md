@@ -22,7 +22,7 @@ OpenSSL is now compiled and installed in the previously created dist/ folder. We
 # Qt
 Get the sources of Qt from https://www.qt.io/download/ or check them out using git. Then create a new folder (maybe named "Qt5.x-release" and cd to it. We will create a shadow build in this folder. Next, configure Qt to build in this new folder:
 
-    /c/Qt/5.8/Src/configure.bat -release -opensource -opengl desktop -openssl -IC:/msys64/home/buildbot/openssl-1.1.0c/dist/include -LC:/msys64/home/buildbot/openssl-1.1.0c/dist/lib
+    /c/Qt/5.8/Src/configure.bat -release -opensource -opengl dynamic -openssl -IC:/msys64/home/buildbot/openssl-1.0.2j/dist/include -LC:/msys64/home/buildbot/openssl-1.0.2j/dist/lib
 
 Qt is now conficured with openSSL. Install mingw32-make and use it to compile Qt.
 
