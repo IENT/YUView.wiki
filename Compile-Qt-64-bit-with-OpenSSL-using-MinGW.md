@@ -20,9 +20,9 @@ Now that Mingw is installed, there should be a MSYS2 Mingw64 shortcut in your st
 OpenSSL is now compiled and installed in the previously created dist/ folder. We will now use this to compile Qt.
 
 # Qt
-Get the sources of Qt from https://www.qt.io/download/ or check them out using git. Then create a new folder (maybe named "Qt5.x-release" and cd to it. We will create a shadow build in this folder. Next, configure Qt to build in this new folder:
+First we need the DirectX SDK in order to enable compilation with ANGLE. Just download it from the microsoft servers and install it (this will also install the .NET framework). Then copy the include files and library files from the SDK folder (which contains spaces) to a folder that does not contain spaces. In this example I copied them to C:\msys64\home\buildbot\directXSDK. Get the sources of Qt from https://www.qt.io/download/ or check them out using git. Then create a new folder (maybe named "Qt5.x-release" and cd to it. We will create a shadow build in this folder. Next, configure Qt to build in this new folder:
 
-    /c/Qt/5.8/Src/configure.bat -release -opensource -opengl dynamic -openssl -IC:/msys64/home/buildbot/openssl-1.0.2j/dist/include -LC:/msys64/home/buildbot/openssl-1.0.2j/dist/lib
+    /c/Qt/5.8/Src/configure.bat -release -opensource -opengl dynamic -openssl -IC:/msys64/home/buildbot/openssl-1.0.2j/dist/include -LC:/msys64/home/buildbot/openssl-1.0.2j/dist/lib -IC:/msys64/home/buildbot/directXSDK/Include -LC:/msys64/home/buildbot/directXSDK/Lib/x86
 
 Qt is now conficured with openSSL. Install mingw32-make and use it to compile Qt.
 
