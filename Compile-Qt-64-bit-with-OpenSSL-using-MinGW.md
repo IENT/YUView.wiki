@@ -24,9 +24,9 @@ First we need the DirectX SDK in order to enable compilation with ANGLE. Just do
 
     /c/Qt/5.8/Src/configure.bat -release -opensource -opengl dynamic -openssl -IC:/msys64/home/buildbot/openssl-1.0.2j/dist/include -LC:/msys64/home/buildbot/openssl-1.0.2j/dist/lib -IC:/msys64/home/buildbot/directXSDK/Include -LC:/msys64/home/buildbot/directXSDK/Lib/x86
 
-Qt is now conficured with openSSL. Install mingw32-make and use it to compile Qt.
+Qt is now conficured with openSSL. Install some more packages and use it to compile Qt.
 
-    pacman -S mingw-w64-x86_64-make
+    pacman -S mingw-w64-x86_64-make bison
     mingw32-make
 
 Note: If configure seems to do nothing try to delete the configure.cache first. The configure.log can give valuable insight into possible errors.
