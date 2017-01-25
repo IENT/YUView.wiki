@@ -6,7 +6,7 @@ This is how we compile Qt and OpenSSL from source. The only way to compile OpenS
     pacman -Sy
     pacman -S perl mingw-w64-x86_64-gcc make tar
 
-Now that Mingw is installed, there should be a MSYS2 Mingw64 shortcut in your start menu. Start it. Download the opensSSSL sources from https://www.openssl.org/source/ (or install git and check out the lastest version). Next we will untar the sources, and build openSSL:
+Now that Mingw is installed, there should be a MSYS2 Mingw64 shortcut in your start menu. Start it. Download the opensSSL sources from https://www.openssl.org/source/ (or install git and check out the lastest version). Next we will untar the sources, and build openSSL:
 
     tar xvfz openSSL-sources.xxxx.tar.gz
     cd openSSL-xxxx
