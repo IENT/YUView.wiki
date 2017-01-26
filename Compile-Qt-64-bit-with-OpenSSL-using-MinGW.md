@@ -7,6 +7,7 @@ In it's jump to OpenSSL 1.1.0, there were a lot of changes to OpenSSL which are 
  First we update package database and install some packages that we will need:
 
     pacman -Sy
+    pacman -Syuu (repeat until it says no more packages can be updated)
     pacman -S perl mingw-w64-x86_64-gcc make tar
 
 Now that Mingw is installed, there should be a MSYS2 Mingw64 shortcut in your start menu. Start it. Download the opensSSL sources from https://www.openssl.org/source/ (or install git and check out the lastest version). Next we will untar the sources, and build openSSL:
