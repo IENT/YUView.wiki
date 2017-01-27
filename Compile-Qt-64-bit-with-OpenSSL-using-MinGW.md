@@ -1,7 +1,7 @@
 This is how we compile Qt and OpenSSL from source. The only way to compile OpenSSL on Windows that I found is using MSYS2. MSYS2 has a nice package manager so we also use this to build Qt. Download latest 64 bit msys2 package from https://sourceforge.net/projects/msys2/files/Base/x86_64/ and install it to C:\msys64. Start MSYS2 from the start menu.
 
 # Version Compability.
-In it's jump to OpenSSL 1.1.0, there were a lot of changes to OpenSSL which are not compatible to Qt below 5.8 (at time of writing this, support for OpenSSL 1.1.0 was discussed for the future version Qt 5.8). So if you compile Qt 5.7 or lower, get an OpenSSL version 1.0.x.
+In it's jump to OpenSSL 1.1.0, there were a lot of changes to OpenSSL which are not compatible to Qt below 5.9 (at time of writing this, support for OpenSSL 1.1.0 was discussed for the future version Qt 5.9). So if you compile Qt 5.8 or lower, get an OpenSSL version 1.0.x.
 
 # OpenSSL
  First we update package database and install some packages that we will need:
