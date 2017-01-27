@@ -1,4 +1,4 @@
-This is how we compile Qt and OpenSSL from source. We use a minty fresh Windows 8.1 in a virtual mashine. The only way to compile OpenSSL on Windows that I found is using MSYS2. MSYS2 has a nice package manager so we also use this to build Qt. Download latest 64 bit msys2 package from https://sourceforge.net/projects/msys2/files/Base/x86_64/ and install it to C:\msys64. Start MSYS2 from the start menu.
+This is how we compile Qt and OpenSSL from source. We use a minty fresh Windows 8.1 in a virtual mashine. The only way to compile OpenSSL on Windows that I found is using MSYS2. MSYS2 has a nice package manager so we also use this to build Qt. Download latest 64 bit msys2 package from https://sourceforge.net/projects/msys2/files/Base/x86_64/ and install it to C:\msys64. Start MSYS2 mingw64 from the start menu.
 
 # Version Compability.
 In it's jump to OpenSSL 1.1.0, there were a lot of changes to OpenSSL which are not compatible to Qt below 5.9 (at time of writing this, support for OpenSSL 1.1.0 was discussed for the future version Qt 5.9). So if you compile Qt 5.8 or lower, get an OpenSSL version 1.0.x.
@@ -10,7 +10,7 @@ In it's jump to OpenSSL 1.1.0, there were a lot of changes to OpenSSL which are 
     pacman -Syuu (Repeat until it says no more packages can be updated. You might need to restart MSYS2.)
     pacman -S perl mingw-w64-x86_64-gcc make tar
 
-Now that Mingw is installed, there should be a MSYS2 Mingw64 shortcut in your start menu. Start it. Download the opensSSL sources from https://www.openssl.org/source/ (or install git and check out the lastest version). Next we will untar the sources, and build openSSL:
+Now everything is set up for the build. Download the opensSSL sources from https://www.openssl.org/source/ (or install git and check out the lastest version). Next we will untar the sources, and build openSSL. I did this in /home/buildbot/ (the user on the mashine is called buildbot). 
 
     tar xvfz openSSL-sources.xxxx.tar.gz
     cd openSSL-xxxx
