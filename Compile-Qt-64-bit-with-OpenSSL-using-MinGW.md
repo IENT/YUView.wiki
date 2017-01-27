@@ -31,7 +31,7 @@ Then, get the sources of Qt from https://www.qt.io/download/ or check them out u
 
 Qt is now conficured with openSSL. Install some more packages and use it to compile Qt.
 
-    mingw32-make
+    mingw32-make (use the -j option to use multiple cores)
 
 Note: If configure seems to do nothing try to delete the configure.cache first. The configure.log can give valuable insight into possible errors.
 
