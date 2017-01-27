@@ -9,6 +9,7 @@ In it's jump to OpenSSL 1.1.0, there were a lot of changes to OpenSSL which are 
     pacman -Sy
     pacman -Syuu (Repeat until it says no more packages can be updated. You might need to restart MSYS2.)
     pacman -S perl mingw-w64-x86_64-gcc make tar
+    pacman -Syuu (Update the packages)
 
 Now everything is set up for the build. Download the opensSSL sources from https://www.openssl.org/source/ (or install git and check out the lastest version). Next we will untar the sources, and build openSSL. I did this in /home/buildbot/ (the user on the mashine is called buildbot). 
 
