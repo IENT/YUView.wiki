@@ -46,5 +46,5 @@ Now you must add the paths to the mingw compiler and to the other tools that we 
 # Notes
 
 * If configure seems to do nothing try to delete the configure.cache first. The configure.log can give valuable insight into possible errors. 
-* This will compile Qt without direct 2D. If you want to try activating direct2D, just remove the no-direct2d keyword. If compilation fails, you may try to add the fpermissive flag to the QMAKE_CFLAGS in the qmake.conf file at Qt/5.8/Src/qtbase/mkspecs/win32-g++.
+* This will compile Qt without direct 2D. If you want to try activating direct2D, just remove the no-direct2d keyword. If compilation fails, you may try to add the fpermissive flag to the QMAKE_CXXFLAGS in the qmake.conf file at Qt/5.8/Src/qtbase/mkspecs/win32-g++.
 * If you get the error that vcredistributable could not be installed, you can ignore this. Because QtCreator comes with precompiled Qt libraries that link against the vcredistributables, you will not be able to use the version of Qtcreator that ships with Qt. However, you can use the one that we compile here.
