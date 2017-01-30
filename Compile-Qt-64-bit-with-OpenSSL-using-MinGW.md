@@ -34,6 +34,15 @@ Qt is now conficured with openSSL. Install some more packages and use it to comp
 
     mingw32-make (use the -j option to use multiple cores)
 
+# Build Qt in the windws command line
+We will build in the normal windows command line an NOT with msys2. This way, the paths in qmake will be set correctly for use with other tools like qtcreator and qindeployqt. However, we will still use msys2 to get the needed tools:
+
+    pacman -S mingw-w64-x86_64-make python2
+
+Now you must add the paths to the mingw compiler and to the other tools that we installed. Add the paths C:\msys64\mingw64\bin and C:\msys64\usr\bin to the windows PATH enviroment variable. Then, get the sources of Qt from https://www.qt.io/download/ or check them out using git. If you use the installer, we really only need the sources of Qt (and possibly Qt Charts and Qt Data Visualization). Then create a new folder (maybe named "Qt5.x-release" and cd to it. We will create a shadow build in this folder in release mode. If you also want the debug versions, just create another debug folder and configure Qt in debug mode. Next, configure Qt to build in this new folder. This line is so long because we skip a lot of the packages that we don't use in YUView. This will speed up compilation significantly. Just re-activate whatever you also might need.
+
+    C:\Qt\5.8\Src\configure.bat -release -opensource -opengl desktop -platform win32-g++ -openssl -IC:\msys64\home\buildbot\openssl-1.0.2k\dist\include -LC:\msys64\home\buildbot\openssl-1.0.2k\dist\lib -nomake examples -nomake tests -no-direct2d -skip qt3d -skip qtactiveqt -skip qtandroidextras -skip qtcanvas3d -skip qtconnectivity -skip qtdeclarative -skip qtdoc -skip qtgamepad -skip qtgraphicaleffects -skip qtlocation -skip qtmacextras -skip qtmultimedia -skip qtnetworkauth -skip qtpurchasing -skip qtquickcontrols -skip qtquickcontrols2 -skip qtscript -skip qtscxml -skip qtsensors -skip qtserialbus -skip qtserialport -skip qtspeech -skip qtsvg -skip qttranslations -skip qtvirtualkeyboard -skip qtwayland -skip qtwebchannel -skip qtwebengine -skip qtwebsockets -skip qtwebview -skip qtwinextras -skip qtx11extras -skip qtxmlpatterns
+
 # Notes
 
 * If configure seems to do nothing try to delete the configure.cache first. The configure.log can give valuable insight into possible errors. 
