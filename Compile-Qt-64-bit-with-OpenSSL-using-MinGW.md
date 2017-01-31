@@ -21,19 +21,6 @@ Now everything is set up for the build. Download the opensSSL sources from https
 
 OpenSSL is now compiled and installed in the previously created dist/ folder. We will now use this to compile Qt.
 
-# Qt
-We will compile Qt with openGL in desktop mode. If you want to use a different openGL mode, you might need the windows KIT or the DirectX SDK installed. However, this is not covered here. First let's intstall some more packages that we will need:
-
-    pacman -S mingw-w64-x86_64-make bison python2 diffutils
-
-Then, get the sources of Qt from https://www.qt.io/download/ or check them out using git. If you use the installer, we really only need the sources of Qt (and possibly Qt Charts and Qt Data Visualization). Then create a new folder (maybe named "Qt5.x-release" and cd to it. We will create a shadow build in this folder in release mode. If you also want the debug versions, just create another debug folder and configure Qt in debug mode. Next, configure Qt to build in this new folder. This line is so long because we skip a lot of the packages that we don't use in YUView. This will speed up compilation significantly. Just re-activate whatever you also might need.
-
-    /c/Qt/5.8/Src/configure -release -opensource -opengl desktop -platform win32-g++ -openssl -IC:/msys64/home/buildbot/openssl-1.0.2k/dist/include -LC:/msys64/home/buildbot/openssl-1.0.2k/dist/lib -nomake examples -nomake tests -no-direct2d -skip qt3d -skip qtactiveqt -skip qtandroidextras -skip qtcanvas3d -skip qtconnectivity -skip qtdeclarative -skip qtdoc -skip qtgamepad -skip qtgraphicaleffects -skip qtlocation -skip qtmacextras -skip qtmultimedia -skip qtnetworkauth -skip qtpurchasing -skip qtquickcontrols -skip qtquickcontrols2 -skip qtscript -skip qtscxml -skip qtsensors -skip qtserialbus -skip qtserialport -skip qtspeech -skip qtsvg -skip qttranslations -skip qtvirtualkeyboard -skip qtwayland -skip qtwebchannel -skip qtwebengine -skip qtwebsockets -skip qtwebview -skip qtwinextras -skip qtx11extras -skip qtxmlpatterns
-
-Qt is now conficured with openSSL. Install some more packages and use it to compile Qt.
-
-    mingw32-make (use the -j option to use multiple cores)
-
 # Build Qt in the windws command line
 We will build in the normal windows command line an NOT with msys2. This way, the paths in qmake will be set correctly for use with other tools like qtcreator and qindeployqt. However, we will still use msys2 to get the needed tools:
 
@@ -42,6 +29,16 @@ We will build in the normal windows command line an NOT with msys2. This way, th
 Now you must add the paths to the mingw compiler and to the other tools that we installed. Add the paths C:\msys64\mingw64\bin and C:\msys64\usr\bin to the windows PATH enviroment variable. Then, get the sources of Qt from https://www.qt.io/download/ or check them out using git. If you use the installer, we really only need the sources of Qt (and possibly Qt Charts and Qt Data Visualization). Then create a new folder (maybe named "Qt5.x-release" and cd to it. We will create a shadow build in this folder in release mode. If you also want the debug versions, just create another debug folder and configure Qt in debug mode. Next, configure Qt to build in this new folder. This line is so long because we skip a lot of the packages that we don't use in YUView. This will speed up compilation significantly. Just re-activate whatever you also might need.
 
     C:\Qt\5.8\Src\configure.bat -release -opensource -opengl desktop -platform win32-g++ -openssl -IC:\msys64\home\buildbot\openssl-1.0.2k\dist\include -LC:\msys64\home\buildbot\openssl-1.0.2k\dist\lib -nomake examples -nomake tests -no-direct2d -skip qt3d -skip qtactiveqt -skip qtandroidextras -skip qtcanvas3d -skip qtconnectivity -skip qtdeclarative -skip qtdoc -skip qtgamepad -skip qtgraphicaleffects -skip qtlocation -skip qtmacextras -skip qtmultimedia -skip qtnetworkauth -skip qtpurchasing -skip qtquickcontrols -skip qtquickcontrols2 -skip qtscript -skip qtscxml -skip qtsensors -skip qtserialbus -skip qtserialport -skip qtspeech -skip qtsvg -skip qttranslations -skip qtvirtualkeyboard -skip qtwayland -skip qtwebchannel -skip qtwebengine -skip qtwebsockets -skip qtwebview -skip qtwinextras -skip qtx11extras -skip qtxmlpatterns
+
+Qt is now conficured with openSSL. Install some more packages and use it to compile Qt.
+
+    mingw32-make (use the -j option to use multiple cores)
+
+If you also want to build a debug version, create a new folder (maybe 5.8-debug) and cd there. The following will configure Qt to build. The difference to the one above is, that we don't build the qttools in debug mode:
+
+    C:\Qt\5.8\Src\configure.bat -debug -opensource -opengl desktop -platform win32-g++ -openssl -IC:\msys64\home\buildbot\openssl-1.0.2k\dist\include -LC:\msys64\home\buildbot\openssl-1.0.2k\dist\lib -nomake examples -nomake tests -skip qt3d -skip qtactiveqt -skip qtandroidextras -skip qtcanvas3d -skip qtconnectivity -skip qtdeclarative -skip qtdoc -skip qtgamepad -skip qtgraphicaleffects -skip qtlocation -skip qtmacextras -skip qtmultimedia -skip qtnetworkauth -skip qtpurchasing -skip qtquickcontrols -skip qtquickcontrols2 -skip qtscript -skip qtscxml -skip qtsensors -skip qtserialbus -skip qtserialport -skip qtspeech -skip qtsvg -skip qttranslations -skip qtvirtualkeyboard -skip qtwayland -skip qtwebchannel -skip qtwebengine -skip qtwebsockets -skip qtwebview -skip qtwinextras -skip qtx11extras -skip qtxmlpatterns
+
+
 
 # Notes
 
