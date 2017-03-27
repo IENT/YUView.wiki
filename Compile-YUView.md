@@ -18,22 +18,3 @@ Additionally you can install the program running `sudo make install`. This will 
 If you get the error "cannot find -lGL" the openGL libraries were not found. These libraries are required by Qt. You will have to install these for your linux distribution. However, the libGL might already be on your system, but the compiler could just not find it. You can try `locate libGL` to see if the library is already installed. If yes, you can just link it to a library search path like `/usr/lib`. For example on Ubuntu 15.4 this works:
 
 > sudo ln -s /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1 /usr/lib/libGL.so
-
-# Ubuntu
-
-On Ubuntu you can directly install YUView from a ppa.
-Just open a terminal and execute the following commands:  
-`sudo add-apt-repository ppa:schneider-p/ppa-ient`  
-`sudo apt-get update`  
-`sudo apt-get install yuview`  
-Note that those commands will install the player to `/usr/bin` and create a desktop entry. The package does not contain the libde265. So if you want to decode hevc streams within YUView, you have install it separately.  
-`sudo apt-get install libde265-internals`  
-You could also copy the precompiled libde265-internals from this repository to a location where YUView can find it. A good place would be `/usr/lib` or your favorite YUView startup directory.   
-If the package from the ppa is outdated you will be notified by YUView at startup.
-
-# Arch
-
-For Arch linux there is a package available in the AUR. Simply follow this link  
-[YUView Arch Linux](https://aur.archlinux.org/packages/yuview-git/)  
-and install the package by hand or via an AUR-helper.  
-If the package from the AUR is outdated you will be notified by YUView at startup.
