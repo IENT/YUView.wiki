@@ -14,3 +14,12 @@ What we want, however, is a dynamically linked exe with two dlls compiled with /
     nmake -f ms\ntdll.mak install
 
 The install command will copy all the includes and libraries into the given prefix folder (..\openssl-release)
+
+# Qt
+Get the sources of Qt from https://www.qt.io/download/ or check them out using git. If you use the installer, we really only need the sources of Qt (and possibly Qt Charts and Qt Data Visualization). First, we must add two directories in the installed sources to the PATH:
+
+    SET PATH=C:\projects\Qt\5.8\Src\qtbase\bin;C:\projects\Qt\5.8\Src\gnuwin32\bin;%PATH%
+
+Then, create a new folder (maybe named "Qt5.x-release") and cd to it. We will create a shadow build in this folder in release mode. If you also want the debug versions, just create another debug folder and configure Qt in debug mode. Next, configure Qt to build in this new folder. This line is so long because we skip a lot of the packages that we don't use in YUView. This will speed up compilation significantly. Just re-activate whatever you also might need.
+
+    C:\projects\Qt\5.8\Src\configure.bat -release -opensource -opengl dynamic -platform win32-msvc2015 -openssl -IC:\projects\openSSL\openSSL-release\include -LC:\projects\openSSL\openSSL-release\lib -nomake examples -nomake tests -no-direct2d -skip qt3d -skip qtactiveqt -skip qtandroidextras -skip qtcanvas3d -skip qtconnectivity -skip qtdeclarative -skip qtdoc -skip qtgamepad -skip qtgraphicaleffects -skip qtlocation -skip qtmacextras -skip qtmultimedia -skip qtnetworkauth -skip qtpurchasing -skip qtquickcontrols -skip qtquickcontrols2 -skip qtscript -skip qtscxml -skip qtsensors -skip qtserialbus -skip qtserialport -skip qtspeech -skip qtsvg -skip qttranslations -skip qtvirtualkeyboard -skip qtwayland -skip qtwebchannel -skip qtwebengine -skip qtwebsockets -skip qtwebview -skip qtwinextras -skip qtx11extras -skip qtxmlpatterns
