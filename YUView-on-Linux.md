@@ -16,5 +16,5 @@ If the package from the ppa is outdated you will be notified by YUView at startu
 
 For Arch linux there is a package available in the AUR. Simply follow this link  
 [YUView Arch Linux](https://aur.archlinux.org/packages/yuview-git/)  
-and install the package by hand or via an AUR-helper.  
+and install the package by hand or via an AUR-helper.  This package will take the current YUView master branch, build and install it, every time you install the package. If YUView is outdated, just install the package again.
 If the package from the AUR is outdated you will be notified by YUView at startup.
