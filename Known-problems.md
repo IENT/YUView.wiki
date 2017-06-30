@@ -22,4 +22,4 @@ On Mac, YUView crashes if you are using a special kind of proxy server. The bug 
 
     /Applications/YUView.app/Contents/MacOS/YUView -noUpdate
 
-YUView should now start normally and the update feature is disabled. This settings is persistent so you can not start YUView normally. Of course the application will still crash if you manually check for an update.
+YUView should now start normally and the update feature is disabled. This settings is persistent so you can now start YUView normally. Of course, the application will still crash if you manually check for an update.
