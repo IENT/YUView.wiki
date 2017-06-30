@@ -1,5 +1,7 @@
 # Linux
 
+## Unexpected crashes
+
 If you are running YUView on Linux and it crashes unexpectedly while switching between different statistics files, try calling it with the environment variable QT_NO_FT_CACHE set:
 
     QT_NO_FT_CACHE=1 YUView 
@@ -9,6 +11,10 @@ on bash or
     setenv QT_NO_FT_CACHE 1; YUView
 
 on tcsh.
+
+## Maximize button missing
+
+Sometimes, the maximize button of the main window just vanishes. This has to do with Qt and the dockable widgets. If you rearrange the dock widgets or hide some of them, the maximise button will reappear.
 
 # Mac
 
