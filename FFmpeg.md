@@ -11,7 +11,7 @@ YUView will load the following libraries: avcodec, avformat, avutil and swresamp
 If you don't already have FFmpeg installed, don't panic, thats easy.
 
 ### Windows
-On windows, go to [FFmpeg Downloads](http://ffmpeg.org/download.html) and select windows. This should bring you to the zeranoe windows builds of FFmpeg. Select the version you want and select _Shared_ for linking. This assures that the aforementioned libraries are in seperate dll files that YUView can open. Unzip the archive and place the libraries in one of the paths that YUView will check (see above). Alternatively, unzip them into a folder somewhere else and set the folder in "File" -> "Settings".
+On windows, go to [FFmpeg Downloads](http://ffmpeg.org/download.html) and select windows. This should bring you to the zeranoe windows builds of FFmpeg. Select the version you want and select _Shared_ for linking. This assures that the aforementioned libraries are in seperate dll files that YUView can open. Unzip the archive and place the libraries in one of the paths that YUView will check (see above). Alternatively, unzip them into a folder somewhere else and set the folder in "File" -> "Settings" -> "Decoders".
 
 ### Linux
 On linux it depends on the distribution that you use but all major distributions should come with precompiled packages that you can just install. Here are some examples:
