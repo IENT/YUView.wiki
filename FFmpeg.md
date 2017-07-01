@@ -22,4 +22,11 @@ On linux it depends on the distribution that you use but all major distributions
     sudo pacman -S ffmpeg  
 
 ### Mac
-TODO: Test this
+On MacOS, it is easiest to install FFmpeg using homebrew:
+
+    # Install homebrew (only required if homebrew is not yet installed)
+    /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+    # Install ffmpeg
+    brew install ffmpeg
+
+   
