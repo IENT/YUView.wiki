@@ -10,9 +10,27 @@ We have built and tested YUView using **Qt 5.6** and **Qt 5.8** with the followi
 
 On windows you will have to install Qt and a compiler. We use the Visual Studio compiler and MinGW. Both should work. If you installed this you can just compile the _YUView.pro_ file using qmake. You can also open the _YUView.pro_ file in the QtCreator. Here you will have to configure the project to use a compiler (Qt should auto detect the Visual Studio and MinGW compilers) and hit the build button.
 
+# MAC OS
+
+On MacOS, compilation is simple as well. You need to install XCode (from the app store) as well as Qt (from the Qt Download page). Now you can open the _YUView.pro_ file using the QtCreator, hit configure and build YUView. Alternatively, compilation also works from the command line using `qmake` and `make`.
+
 # Linux
 
-On Linux systems compiling is similarly easy. You have to install Qt and a compiler. Most Linux distributions ship with the gcc compiler so there is no need to install a compiler. After this you can use qmake or the QtCreator to build YUView. On the command line you can just use `qmake` and then `make`. Using the creator, just open the _YUView.pro_ file, configure the project to use a compiler (Qt should auto detect gcc) and hit the build button.  
+On Linux systems compiling is similarly easy. You have to install Qt and a compiler. Most Linux distributions ship with the gcc compiler so there is no need to install a compiler. Unfortunately, it depends a little on your distribution how to obtain Qt. Here are some hints for distributions that we tested:
+
+## Ubuntu
+
+On Ubuntu 16.x, Qt5 can be easily installed using the apt install tool: `apt-get install qt5base`. Unfortunately, qt5 is not present in the package repository for older Ubuntu versions. In Ubuntu 14.x for example, qt5 is not in the repositories and the shipped gcc version is outdated. The required packages are, however, provided by third party sources:
+
+    sudo add-apt-repository ppa:beineri/opt-qt571-trusty -y
+    sudo apt-get update -qq
+    sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+    sudo apt-get update -qq
+    sudo apt-get install -qq qt57base; source /opt/qt57/bin/qt57-env.sh
+    sudo apt-get install -qq g++-6
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-6 90
+
+When Qt is installed, you can use qmake or the QtCreator to build YUView. On the command line you can just use `qmake` and then `make`. Using the creator, just open the _YUView.pro_ file, configure the project to use a compiler (Qt should auto detect gcc) and hit the build button.  
 Additionally you can install the program running `sudo make install`. This will also install a desktop entry.
 
 If you get the error "cannot find -lGL" the openGL libraries were not found. These libraries are required by Qt. You will have to install these for your linux distribution. However, the libGL might already be on your system, but the compiler could just not find it. You can try `locate libGL` to see if the library is already installed. If yes, you can just link it to a library search path like `/usr/lib`. For example on Ubuntu 15.4 this works:
