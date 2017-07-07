@@ -30,6 +30,10 @@ On Ubuntu 16.x, Qt5 can be easily installed using the apt install tool: `apt-get
     sudo apt-get install -qq g++-6
     sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-6 90
 
+## Arch Linux
+
+On Arch, just use packman to update the packages/install Qt and compilation should work using `qmake` and `make`. If you selected the default installation, Qt should already be installed.
+
 When Qt is installed, you can use qmake or the QtCreator to build YUView. On the command line you can just use `qmake` and then `make`. Using the creator, just open the _YUView.pro_ file, configure the project to use a compiler (Qt should auto detect gcc) and hit the build button.  
 Additionally you can install the program running `sudo make install`. This will also install a desktop entry.
 
