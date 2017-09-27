@@ -1,8 +1,8 @@
 For some linux distributions we offer precompiled packages that are easily installed. If this does not apply to you you can easily [compile YUView on Linux](https://github.com/IENT/YUView/wiki/Compile-YUView).
 
-# Ubuntu
+# Ubuntu 16.xx
 
-On Ubuntu you can directly install YUView from a ppa.
+On Ubuntu 16.xx you can directly install YUView from a ppa.
 Just open a terminal and execute the following commands:  
 `sudo add-apt-repository ppa:schneider-p/ppa-ient`  
 `sudo apt-get update`  
