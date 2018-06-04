@@ -23,4 +23,4 @@ Run make to build the whole thing. Get a coffee ... or 2.
 
 # Macdeployqt
 
-When macdeployqt is not working as expected you might have to change the rpath. The rpath defines where the executable looks for libraries. Unfortunately, this is set at compile time and can not be influenced from the outside at runtime. With a custom compile of Qt these can be set wrong. You can change the defined rpath. `otool -L <file>` shows the currently set paths and `install_name_tool -rpath <old-path> <new-path> <file>` can change the path in the executable.
+When macdeployqt is not working as expected you might have to change the rpath. The rpath defines where the executable looks for libraries. Unfortunately, this is set at compile time and can not be influenced from the outside at runtime. With a custom compile of Qt these can be set wrong. You can change the defined rpath. `otool -L <file>` shows the currently set paths and `install_name_tool -rpath <old-path> <new-path> <file>` can change the path in the executable. Instead of using an rpath, which is absolut, you can also use a @executable_path which is relative to the executable being called.
