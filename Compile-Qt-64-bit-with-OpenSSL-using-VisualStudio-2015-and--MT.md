@@ -1,19 +1,26 @@
 # OpenSSL
-Additionally to visual studio, Perl and Nasm are required. They should be installed and in the PATH so they can be called from the command line. Next, open the visual studio command line for x64 (VS2015 x64 Native Tools Command Prompt). First, we configure opensSSL for windows 64.
+Additionally to visual studio, Perl and Nasm are required. They should be installed and in the PATH so they can be called from the command line. Next, open the visual studio command line for x64 (VS2015 x64 Native Tools Command Prompt). First, we configure opensSSL for windows 64. With the --prefix option you can optionally set a different directory where you want to install openssl (the default on windows is C:\Program Files\openSSL)
 
+    # For openssl 1.0.x
     perl Configure VC-WIN64A --prefix=..\openssl-release
     ms\do_win64a.bat
+    # For openssl 1.1.x
+    perl Configure VC-WIN64A
 
 Now we can compile openSSL in two configurations:
   - As a dynamically linked exe with two dlls. All compiled with /MD
   - As a statically linked exe with no dlls. All compiled with /MT
 
-What we want, however, is a dynamically linked exe with two dlls compiled with /MT. For this, we edit the ms\ntdll.mak file and replace the /MD C Flag by /MT. Then we compile openSSL:
+What we want, however, is a dynamically linked exe with two dlls compiled with /MT. For this, we edit the makefile and replace the /MD C Flag by /MT (On 1.0.x: ms\ntdll.mak; On 1.1.x: makefile). Then we compile openSSL:
 
+    # For openssl 1.0.x
     nmake -f ms\ntdll.mak
     nmake -f ms\ntdll.mak install
+    # For openssl 1.1.x
+    nmake
+    nmake install
 
-The install command will copy all the includes and libraries into the given prefix folder (..\openssl-release)
+The install command will copy all the includes and libraries into the given prefix folder (..\openssl-release). If you did not select a prefix folder you might need administrative privileges to install openSSL (remeber the default is C:\Program Files\openSSL).
 
 # Qt
 Get the sources of Qt from https://www.qt.io/download/ or check them out using git. If you use the installer, we really only need the sources of Qt (and possibly Qt Charts and Qt Data Visualization). First, we must add two directories in the installed sources to the PATH:
