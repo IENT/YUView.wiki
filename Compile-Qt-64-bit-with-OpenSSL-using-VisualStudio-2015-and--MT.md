@@ -23,6 +23,8 @@ What we want, however, is a dynamically linked exe with two dlls compiled with /
 The install command will copy all the includes and libraries into the given prefix folder (..\openssl-release). If you did not select a prefix folder you might need administrative privileges to install openSSL (remeber the default is C:\Program Files\openSSL).
 
 # Qt
+Before building Qt, consider the paths that you use. The source can be placed anywhere while the version of Qt that you compile will be bound to the specific directory that you compiled it in. Some components within Qt use absolute paths (yes I know) which makes moving Qt to a different directory harder (maybe there is a way though which I don't know about).
+
 Get the sources of Qt from https://www.qt.io/download/ or check them out using git. If you use the installer, we really only need the sources of Qt (and possibly Qt Charts and Qt Data Visualization). First, we must add two directories in the installed sources to the PATH:
 
     SET PATH=C:\projects\Qt\5.8\Src\qtbase\bin;C:\projects\Qt\5.8\Src\gnuwin32\bin;%PATH%
