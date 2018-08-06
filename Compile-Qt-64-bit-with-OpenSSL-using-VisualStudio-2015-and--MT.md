@@ -37,6 +37,6 @@ Then, create a new folder (maybe named "Qt5.x-build") and cd to it. We will crea
 
 There are some optional but very helpful options which might help:
 
-  - prefix: Change the folder in which Qt will be installed when calling "nmake isntall". This is important if you plan to use the windeployqt tool as it will look in this directory for the qt libraries. The default dir is C:\Qt\Qt-5.xx\
+  - prefix: Change the folder in which Qt will be installed when calling `nmake isntall`. This is important if you plan to use the windeployqt tool as it will look in this directory for the qt libraries. The default dir is C:\Qt\Qt-5.xx\
 
 Start the build of Qt with `nmake` or `jom`. Jom can be downloaded from the Qt page and allows for multiprocessor compilation. You can install the libraries into a folder by using `nmake install`.
