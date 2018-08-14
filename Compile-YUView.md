@@ -42,8 +42,12 @@ On Arch, just use packman to update the packages/install Qt and compilation shou
 
 ## Hints
 
-If you get the error "cannot find -lGL" the openGL libraries were not found. These libraries are required by Qt. You will have to install these for your linux distribution. However, the libGL might already be on your system, but the compiler could just not find it. You can try `locate libGL` to see if the library is already installed. If yes, you can just link it to a library search path like `/usr/lib`. For example on Ubuntu 15.4 this works:
+### Error `cannot find -lGL`
+
+If you get the error `cannot find -lGL` the openGL libraries were not found. These libraries are required by Qt. You will have to install these for your linux distribution. However, the libGL might already be on your system, but the compiler could just not find it. You can try `locate libGL` to see if the library is already installed. If yes, you can just link it to a library search path like `/usr/lib`. For example on Ubuntu 15.4 this works:
 
 > sudo ln -s /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1 /usr/lib/libGL.so
+
+### Debug build
 
 If you want to compile a debug version of YUView, you can run qmake with the `CONFIG+=debug` parameter.
