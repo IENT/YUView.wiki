@@ -18,7 +18,7 @@ Sometimes, the maximize button of the main window just vanishes. This has to do 
 
 # Mac
 
-On Mac, YUView crashes if you are using a special kind of proxy server. The bug is in Qt5.8 and will be fixed in 5.9. A workaround is to disable the automatic check for new versions of YUView. You can disable the automatic update check in the settings dialog but that will not help if the application does not start. Another way is to use the command line parameter '-noUpdate'. Assuming you have YUView installed in the Applications, start YUView like this:
+On Mac, YUView crashes if you are using a special kind of proxy server. The bug is in Qt5.8 and will be fixed in 5.9. If you disable your network connections and disconnect Wifi and YUView then magically works, you are probably suffering this bug. A workaround is to disable the automatic check for new versions of YUView. You can disable the automatic update check in the settings dialog but that will not help if the application does not start. Another way is to use the command line parameter '-noUpdate'. Assuming you have YUView installed in the Applications, start YUView like this:
 
     /Applications/YUView.app/Contents/MacOS/YUView -noUpdate
 
