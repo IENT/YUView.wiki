@@ -1,5 +1,13 @@
 For some linux distributions we offer precompiled packages that are easily installed. If this does not apply to you you can easily [compile YUView on Linux](https://github.com/IENT/YUView/wiki/Compile-YUView).
 
+# Flatpak
+
+We are now on flatpak! If you don't have flatpak installed, please follow this [setup guide](https://flatpak.org/setup/) for your platform.
+
+Using the command line, you can get YUView by:
+
+`flatpak install flathub de.rwth_aachen.ient.YUView`
+
 # Arch
 
 For Arch linux there is a package available in the AUR. Simply follow this link  
