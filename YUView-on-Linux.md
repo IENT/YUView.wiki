@@ -8,6 +8,8 @@ Using the command line, you can get YUView by:
 
 `flatpak install flathub de.rwth_aachen.ient.YUView`
 
+Alternatively (if you have installed a platform plugin for installing flatpacks), you can just head over to [the YUView flathub page](https://flathub.org/apps/details/de.rwth_aachen.ient.YUView) and hit the install button.
+
 # Arch
 
 For Arch linux there is a package available in the AUR. Simply follow this link  
