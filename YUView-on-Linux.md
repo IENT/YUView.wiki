@@ -2,7 +2,7 @@ For some linux distributions we offer precompiled packages that are easily insta
 
 # Flatpak
 
-We are now on flatpak! If you don't have flatpak installed, please follow this [setup guide](https://flatpak.org/setup/) for your platform.
+We are now on flatpak! If you don't have flatpak installed, please follow this [setup guide](https://flatpak.org/setup/) for your platform. After the installation of flatpak don't forget to restart your system.
 
 Using the command line, you can get YUView by:
 
