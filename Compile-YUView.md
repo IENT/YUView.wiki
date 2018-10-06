@@ -16,6 +16,10 @@ On windows you will have to install Qt and a compiler. We use the Visual Studio 
 
 You can also open the _YUView.pro_ file in the QtCreator. Here you will have to configure the project to use a compiler (Qt should auto detect the Visual Studio and MinGW compilers) and hit the build button.
 
+One more option is to let qmake create a visual studio project file for you:
+
+    qmake.exe -tp vc
+
 # MAC OS
 
 On MacOS, compilation is simple as well. You need to install XCode (from the app store) as well as Qt (from the Qt Download page). Now you can open the _YUView.pro_ file using the QtCreator, hit configure and build YUView. Alternatively, compilation also works from the command line using `qmake` and `make`.
