@@ -33,12 +33,17 @@ When Qt is installed, you can use qmake or the QtCreator to build YUView. On the
 Unfortunately, it depends a little on your distribution how to obtain Qt. Here are some hints for distributions that we tested:
 
 ## Ubuntu
+### Ubuntu 16.x
+On Ubuntu 16.04, Qt5 can be easily installed using the apt install tool:
+  `sudo apt-get install qt5-default libqt5opengl5-dev`.
+  `qmake`
+  `make`
 
-On Ubuntu 16.x, Qt5 can be easily installed using the apt install tool: `apt-get install qt5base`. Unfortunately, qt5 is not present in the package repository for older Ubuntu versions. In Ubuntu 14.x for example, qt5 is not in the repositories. One option is to go to the qt homepage and download the latest qt version from here. Start the installer and select the latest qt-gcc version. A second option is to install qt from the following repositories:
-
-    sudo add-apt-repository ppa:beineri/opt-qt571-trusty -y
-    sudo apt-get update -qq
-    sudo apt-get install -qq qt57base; source /opt/qt57/bin/qt57-env.sh
+### Ubunut 14.x
+Unfortunately, qt5 is not present in the package repository for older Ubuntu versions. In Ubuntu 14.x for example, qt5 is not in the repositories. One option is to go to the qt homepage and download the latest qt version from here. Start the installer and select the latest qt-gcc version. A second option is to install qt from the following repositories:
+  `sudo add-apt-repository ppa:beineri/opt-qt571-trusty -y`
+  `sudo apt-get update -qq`
+  `sudo apt-get install -qq qt57base; source /opt/qt57/bin/qt57-env.sh`
 
 ## Arch Linux
 
