@@ -14,11 +14,39 @@ On windows you will have to install Qt and a compiler. We use the Visual Studio 
     nmake  # For visual studio
     make   # For MinGW
 
+### QtCreator
+
 You can also open the _YUView.pro_ file in the QtCreator. Here you will have to configure the project to use a compiler (Qt should auto detect the Visual Studio and MinGW compilers) and hit the build button.
+
+### Visual Studio
 
 One more option is to let qmake create a visual studio project file for you:
 
     qmake.exe -tp vc
+
+### Visual Studio Code
+
+If you are using visual studio code you can compile YUView in there as well. The following prerequirements must be met:
+
+ - Installed Qt
+ - Installed C++ build environment (either install Visual Studio or just the Build environment)
+ - Make sure `"terminal.integrated.automationShell.windows": "cmd.exe"` is set in the config so that this is not called in powershell
+
+Use the following task.json entry to compile using `qmake` and `nmake`. Correct the paths to your needs.
+
+```
+{
+            "label": "Build debug",
+            "type": "shell",
+            "windows":{
+                "command": "call \"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\" && \"C:\\Qt\\5.12.6\\msvc2017_64\\bin\\qmake.exe\" CONFIG+=debug && nmake",
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+```
 
 # MAC OS
 
