@@ -32,19 +32,50 @@ If you are using visual studio code you can compile YUView in there as well. The
  - Installed C++ build environment (either install Visual Studio or just the Build environment)
  - Make sure `"terminal.integrated.automationShell.windows": "cmd.exe"` is set in the config so that this is not called in powershell
 
-Use the following task.json entry to compile using `qmake` and `nmake`. Correct the paths to your needs.
+Use the following `task.json` entry to compile using `qmake` and `nmake`. Correct the paths to your needs.
 
 ```
-{
-            "label": "Build debug",
+    "tasks": [
+        {
+            "label": "Qmake debug",
             "type": "shell",
             "windows":{
-                "command": "call \"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\" && \"C:\\Qt\\5.12.6\\msvc2017_64\\bin\\qmake.exe\" CONFIG+=debug && nmake",
+                "command": "call \"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\" && \"C:\\Qt\\5.12.6\\msvc2017_64\\bin\\qmake.exe\" CONFIG+=debug",
             },
             "group": {
                 "kind": "build",
                 "isDefault": true
             }
+        },
+        {
+            "label": "Build",
+            "type": "shell",
+            "windows":{
+                "command": "call \"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\" && nmake",
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+```
+
+The following `launch.json` configuartion uses a qt5 natvis file to decorate Qt types while debugging:
+
+```
+    "configurations": [
+        {
+            "name": "(Windows) Launch",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug/YUView.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "visualizerFile": "${workspaceFolder}/.vscode/qt5.natvis"
         }
 ```
 
