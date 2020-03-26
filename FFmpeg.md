@@ -7,6 +7,13 @@ YUView will load the following libraries: avcodec, avformat, avutil and swresamp
 2. The subdirectory "ffmpeg" in the place where the YUView executable is located.
 3. The system directories
 
+## Specify custom ffmpeg libraries to use
+
+ - Go to "File" -> "Settings" -> "Decoders"
+ - In the "Specific FFmpeg Libraries" section click on the open button
+ - Navigate to the path that the ffmpeg libraries are located in and select the four files `avcodec`, `avformat`, `avutil`, `swresample`. Depending on you platform these might have the extension `dll`, `dylib` or `so`
+ - YUView will check if the libraries are compatible and are working as expected. If everything is good, the foud libraries should be shown in the the settings dialog and they should be ready to use.
+
 ## Install FFmpeg
 If you don't already have FFmpeg installed, don't panic, thats easy.
 
@@ -28,5 +35,4 @@ On MacOS, it is easiest to install FFmpeg using homebrew:
     /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
     # Install ffmpeg
     brew install ffmpeg
-
    
