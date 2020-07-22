@@ -27,7 +27,7 @@ If you are using visual studio code you can compile YUView in there as well. The
 
  - Installed Qt
  - Installed C++ build environment (either install Visual Studio or just the Build environment)
- - Make sure `"terminal.integrated.automationShell.windows": "cmd.exe"` is set in the config so that this is not called in powershell
+ - Make sure `"terminal.integrated.automationShell.windows": "cmd.exe"` is set in the config so that this is not called in powershell. If this does not work, try selecting the default shell (Ctrl+Shift+P and type `default shell`).
 
 Use the following `task.json` entry to compile using `qmake` and `nmake`. Correct the paths to your needs.
 
@@ -39,6 +39,9 @@ Use the following `task.json` entry to compile using `qmake` and `nmake`. Correc
             "windows":{
                 "command": "call \"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\" && \"C:\\Qt\\5.12.6\\msvc2017_64\\bin\\qmake.exe\" CONFIG+=debug",
             },
+            "options": {
+                "cwd": "${workspaceFolder}/build"
+            },
             "group": {
                 "kind": "build",
                 "isDefault": true
@@ -49,6 +52,9 @@ Use the following `task.json` entry to compile using `qmake` and `nmake`. Correc
             "type": "shell",
             "windows":{
                 "command": "call \"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\" && nmake",
+            },
+            "options": {
+                "cwd": "${workspaceFolder}/build"
             },
             "group": {
                 "kind": "build",
