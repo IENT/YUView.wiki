@@ -1,10 +1,7 @@
 If you want to compile YUView from source, here is a short how-to. We use qmake for the project so there is actually not much to consider when compiling the sources. Qt should take care of everything necessary to generate the executable. However, here is a short introduction for the supported platforms:
 
-## Supported Compilers
-We have built and tested YUView using **Qt 5.8** and **Qt 5.11** with the following compilers:
-- VC2013, VC2015
-- GCC Version 5.4.0 (including MinGW-x64)
-- Clang Version 6.0
+## Requirements
+You will require a C++ 14 compiler as well as Qt. The minimum Qt version that we test is 5.9.5. We are building YUView in Github actions on Windows, Ubuntu and MacOs. Please check out the workflow file in the repository to see how exactly we build YUView. The file is in `.github/workflows`.
 
 # Windows
 
@@ -81,7 +78,7 @@ The following `launch.json` configuartion uses a qt5 natvis file to decorate Qt 
 
 # MAC OS
 
-On MacOS, compilation is simple as well. You need to install XCode (from the app store) as well as Qt (from the Qt Download page). Now you can open the _YUView.pro_ file using the QtCreator, hit configure and build YUView. Alternatively, compilation also works from the command line using `qmake` and `make`.
+On MacOS, compilation is simple as well. You need to install XCode (from the app store) as well as Qt (from the Qt Download page or install it through homebrew). Now you can open the _YUView.pro_ file using the QtCreator, hit configure and build YUView. Alternatively, compilation also works from the command line using `qmake` and `make`.
 
 # Linux
 
@@ -96,7 +93,7 @@ Unfortunately, it depends a little on your distribution how to obtain Qt. Here a
 ### Ubuntu 18.x
 On Ubuntu 18, Qt5 can be easily installed using apt:
 * If you don't have these installed already: `sudo apt install git build-essential`
-* `sudo apt install qt5-default libqt5charts5 libqt5charts5-dev`
+* `sudo apt install qt5-default
 * `qmake`
 * `make`
 
