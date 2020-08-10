@@ -99,7 +99,7 @@ Unfortunately, it depends a little on your distribution how to obtain Qt. Here a
 ### Ubuntu 18.x
 On Ubuntu 18, Qt5 can be easily installed using apt:
 * If you don't have these installed already: `sudo apt install git build-essential`
-* `sudo apt install qt5-default
+* `sudo apt install qt5-default`
 * `qmake`
 * `make`
 
