@@ -18,7 +18,12 @@ YUView will load the following libraries: avcodec, avformat, avutil and swresamp
 If you don't already have FFmpeg installed, don't panic, thats easy.
 
 ### Windows
-On windows, go to [FFmpeg Downloads](http://ffmpeg.org/download.html) and select windows. This should bring you to the zeranoe windows builds of FFmpeg. Select the version you want and select _Shared_ for linking. This assures that the aforementioned libraries are in seperate dll files that YUView can open. Unzip the archive and place the libraries in one of the paths that YUView will check (see above). Alternatively, unzip them into a folder somewhere else and set the folder in "File" -> "Settings" -> "Decoders".
+The easiest way to get FFmpeg on windows is to download a precompiled shared version which is not statically linked (in a staic link you only have one big `.exe` file. What we need are the individual FFmpeg libraries as `.dll`). There are two sources linked on the FFmpeg page which both work:
+
+ - [Gyan FFmpeg build](https://www.gyan.dev/ffmpeg/builds/): There is one version (`ffmpeg-release-full-shared`) which has shared linking and it it marked with the word `shared`. 
+ - [BtnB FFmpeg Builds](https://github.com/BtbN/FFmpeg-Builds/releases): This is an automatic script which builds the latest ffmpeg branches in Github Actions and hosts them on Github. If you are not looking for a specific version just get the latest one from here. Also the latest version is built here. The important part to look for is the word `shared`. If you don't know what this all means use the version `win64-gpl-shared`.
+
+Unzip the archive and place the libraries in one of the paths that YUView will check (see above). Alternatively, unzip them into a folder somewhere and select the path to the libraries in "File" -> "Settings" -> "Decoders".
 
 ### Linux
 On linux it depends on the distribution that you use but all major distributions should come with precompiled packages that you can just install. Here are some examples:
