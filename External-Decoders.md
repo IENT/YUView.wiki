@@ -22,7 +22,7 @@ The HM reference decoder can also be used for decoding. It is much slower but wo
 
 ## VTM reference decoder
 
-I also put together a library version of the VVC reference decoder (VTM) which can be plugged in. Unfortunately the adaption of VVC parameter parsing is not 100% finished yet. The pre-built libraries can be found [here](https://github.com/ChristianFeldmann/VTM/releases).
+I also put together a library version of the VVC reference decoder (VTM) which can be plugged in. Unfortunately the adaption of VVC parameter parsing is not 100% finished yet and also the pre-build libraries are not available yet. The libVTM project can be found [here](https://github.com/ChristianFeldmann/VTM).
 
 # AV1
 
