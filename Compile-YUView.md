@@ -120,7 +120,7 @@ Unfortunately, qt5 is not present in the package repository for older Ubuntu ver
 
 On Arch, just use packman to update the packages/install Qt and compilation should work using `qmake` and `make`. If you selected the default installation, Qt should already be installed.
 
-## Hints
+# Hints
 
 ### Error `cannot find -lGL`
 
@@ -131,3 +131,12 @@ If you get the error `cannot find -lGL` the openGL libraries were not found. The
 ### Debug build
 
 If you want to compile a debug version of YUView, you can run qmake with the `CONFIG+=debug` parameter.
+
+### Select a compiler
+
+If you have multiple compilers you can specify a `mkspec` to tell qmake which one to use. On Ubunut the path to the `mkspecs` is `/usr/lib/x86_64-linux-gnu/qt5/mkspecs/` but this may differ for your system. E.g. to use the clang compiler on linux do:
+
+```
+qmake -spec linux-clang ../YUView.pro
+```
+
