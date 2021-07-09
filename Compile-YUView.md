@@ -118,7 +118,7 @@ Unfortunately, qt5 is not present in the package repository for older Ubuntu ver
 
 ## Arch Linux
 
-On Arch, just use packman to update the packages/install Qt and compilation should work using `qmake` and `make`. If you selected the default installation, Qt should already be installed.
+On Arch, just use pacman to update the packages/install Qt and compilation should work using `qmake` and `make`. If you selected the default installation, Qt should already be installed.
 
 # Hints
 
