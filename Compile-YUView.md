@@ -64,7 +64,7 @@ Use the following `task.json` entry to compile using `qmake` and `nmake`. Correc
     ]
 ```
 
-The following `launch.json` configuartion uses a qt5 natvis file to decorate Qt types while debugging:
+The following `launch.json` configuration uses a qt5 native file to decorate Qt types while debugging:
 
 ```
     "configurations": [
@@ -90,7 +90,7 @@ On MacOS, compilation is simple as well. You need to install XCode (from the app
 
 On Linux systems compiling is similarly easy. You have to install Qt and a compiler. Most Linux distributions ship with the gcc compiler so there is no need to install a compiler. 
 
-When Qt is installed, you can use qmake or the QtCreator to build YUView. On the command line you can just use `qmake` and then `make`. Using the creator, just open the _YUView.pro_ file, configure the project to use a compiler (Qt should auto detect gcc) and hit the build button.  Additionally you can install the program running `sudo make install`. This will also install a desktop entry.
+When Qt is installed, you can use qmake or the QtCreator to build YUView. On the command line you can just use `qmake` and then `make`. Using the creator, just open the _YUView.pro_ file, configure the project to use a compiler (Qt should auto detect gcc) and hit the build button.  Additionally, you can install the program running `sudo make install`. This will also install a desktop entry.
 
 Unfortunately, it depends a little on your distribution how to obtain Qt. Here are some hints for distributions that we tested:
 
@@ -134,7 +134,7 @@ If you want to compile a debug version of YUView, you can run qmake with the `CO
 
 ### Select a compiler
 
-If you have multiple compilers you can specify a `mkspec` to tell qmake which one to use. On Ubunut the path to the `mkspecs` is `/usr/lib/x86_64-linux-gnu/qt5/mkspecs/` but this may differ for your system. E.g. to use the clang compiler on linux do:
+If you have multiple compilers you can specify a `mkspec` to tell qmake which one to use. On Ubuntu the path to the `mkspecs` is `/usr/lib/x86_64-linux-gnu/qt5/mkspecs/` but this may differ for your system. E.g. to use the clang compiler on linux do:
 
 ```
 qmake -spec linux-clang ../YUView.pro
