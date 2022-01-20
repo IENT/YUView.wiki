@@ -110,7 +110,7 @@ On Ubuntu 16.04, Qt5 can be easily installed using the apt install tool:
 * `qmake`
 * `make`
 
-### Ubunut 14.x
+### Ubuntu 14.x
 Unfortunately, qt5 is not present in the package repository for older Ubuntu versions. In Ubuntu 14.x for example, qt5 is not in the repositories. One option is to go to the qt homepage and download the latest qt version from here. Start the installer and select the latest qt-gcc version. A second option is to install qt from the following repositories:
 * `sudo add-apt-repository ppa:beineri/opt-qt571-trusty -y`
 * `sudo apt-get update -qq`
