@@ -17,7 +17,7 @@ YUView also detect the following format indications like:
 
 # YUV format
 
-YUView will also try to guess the YUV format from the file name and the exstension. Firstly, the FFMpeg style of format definitions are tested. First the YUV order, then the subsampling, then a 'p' if the format is planar, then the number of bits (if > 8), finally 'le' or 'be' if bits is > 8. E.g: yuv420p, yuv420p10le, yuv444p16be.
+YUView will also try to guess the YUV format from the file name and the extension. Firstly, the FFMpeg style of format definitions are tested. First the YUV order, then the subsampling, then a 'p' if the format is planar, then the number of bits (if > 8), finally 'le' or 'be' if bits is > 8. E.g: yuv420p, yuv420p10le, yuv444p16be.
 
 Packed formats are also detected by the YUV order, followed by the subsampling format and the bit depth and endianess (if greater 8). E.g: yuv42010be, VYUY420 , YVYU42016le.
 
