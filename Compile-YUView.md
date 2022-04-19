@@ -9,7 +9,10 @@ On windows you will have to install Qt and a compiler. We use the Visual Studio 
 
     C:\Qt\somewhere\qtbase\bin\qmake.exe YUView.pro
     nmake  # For visual studio
+    jom    # The much faster parallel nmake tool
     make   # For MinGW
+
+Alternatively you could also 
 
 ### QtCreator
 
@@ -19,7 +22,11 @@ You can also open the _YUView.pro_ file in the QtCreator. Here you will have to 
 
 One more option is to let qmake create a visual studio project file for you:
 
-    qmake.exe -tp vc
+    qmake.exe -tp vc -r ../YUView.pro
+
+You can then open it in Visual Studio or alternatively build using msbuild
+
+    msbuild /p:Configuration=Release
 
 ### Visual Studio Code
 
