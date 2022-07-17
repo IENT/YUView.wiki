@@ -1,18 +1,21 @@
-If you want to compile YUView from source, here is a short how-to. We use qmake for the project so there is actually not much to consider when compiling the sources. Qt should take care of everything necessary to generate the executable. However, here is a short introduction for the supported platforms:
+If you want to compile YUView from source, here is a short how-to. We use qmake for the project so there is actually not much to consider when compiling the sources. Qt should take care of everything necessary to generate the executable. However, here is a short introduction for the supported platforms.
+
+> **Note**
+> In-tree builds are discouraged because they just result in chaos when the build files and source files are mixed in the directories. So please create a folder to compile in. Usually I create a `build` folder in the YUView sources root folder and build in there. But any empty folder anywhere else will also work.
 
 ## Requirements
 You will require a C++ 14 compiler as well as Qt. The minimum Qt version that we test is 5.9.5. We are building YUView in Github actions on Windows, Ubuntu and MacOs. Please check out the workflow file in the repository to see how exactly we build YUView. The file is in `.github/workflows`.
 
 # Windows
 
-On windows you will have to install Qt and a compiler. We use the Visual Studio compiler and MinGW. Both should work. If you installed this you can just compile using the _YUView.pro_ file:
+On windows you will have to install Qt and a compiler. We use the Visual Studio compiler and MinGW. Both should work. If you installed this you can just compile using the _YUView.pro_ file. So, assuming you are in the YUView folder that you checked out:
 
+    mkdir build
+    cd build
     C:\Qt\somewhere\qtbase\bin\qmake.exe YUView.pro
     nmake  # For visual studio
     jom    # The much faster parallel nmake tool
     make   # For MinGW
-
-Alternatively you could also 
 
 ### QtCreator
 
@@ -22,6 +25,8 @@ You can also open the _YUView.pro_ file in the QtCreator. Here you will have to 
 
 One more option is to let qmake create a visual studio project file for you:
 
+    mkdir build
+    cd build
     qmake.exe -tp vc -r ../YUView.pro
 
 You can then open it in Visual Studio or alternatively build using msbuild
@@ -30,7 +35,7 @@ You can then open it in Visual Studio or alternatively build using msbuild
 
 ### Visual Studio Code
 
-If you are using visual studio code you can compile YUView in there as well. The following prerequirements must be met:
+If you are using visual studio code you can compile YUView in there as well. The following requirements must be met:
 
  - Installed Qt
  - Installed C++ build environment (either install Visual Studio or just the Build environment)
@@ -91,7 +96,12 @@ The following `launch.json` configuration uses a qt5 native file to decorate Qt 
 
 # MAC OS
 
-On MacOS, compilation is simple as well. You need to install XCode (from the app store) as well as Qt (from the Qt Download page or install it through homebrew). Now you can open the _YUView.pro_ file using the QtCreator, hit configure and build YUView. Alternatively, compilation also works from the command line using `qmake` and `make`.
+On MacOS, compilation is simple as well. You need to install XCode (from the app store) as well as Qt (from the Qt Download page or install it through homebrew). Now you can open the _YUView.pro_ file using the QtCreator, hit configure and build YUView. Alternatively, compilation also works from the command line:
+
+    mkdir build
+    cd build
+    qmake ../YUView.pro
+    make -j 8
 
 # Linux
 
