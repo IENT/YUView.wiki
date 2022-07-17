@@ -105,37 +105,23 @@ On MacOS, compilation is simple as well. You need to install XCode (from the app
 
 # Linux
 
-On Linux systems compiling is similarly easy. You have to install Qt and a compiler. Most Linux distributions ship with the gcc compiler so there is no need to install a compiler. 
-
-When Qt is installed, you can use qmake or the QtCreator to build YUView. On the command line you can just use `qmake` and then `make`. Using the creator, just open the _YUView.pro_ file, configure the project to use a compiler (Qt should auto detect gcc) and hit the build button.  Additionally, you can install the program running `sudo make install`. This will also install a desktop entry.
+On Linux systems compiling is similarly easy. You have to install Qt and a compiler. On most Linux distributions the gcc compiler is installed with the default packages so there is no action needed. If you don't have a compiler installed then it depends a bit on your distribution how to install it. But probably you have a package manager that can do it for you.
 
 Unfortunately, it depends a little on your distribution how to obtain Qt. Here are some hints for distributions that we tested:
 
-## Ubuntu
+* **Ubuntu 18**: Install Qt using apt: `sudo apt install qt5-default`
+* **Ubuntu 16**: Install Qt using apt: `sudo apt install qt5-default libqt5opengl5-dev`
+* **Ubuntu 14**: Unfortunately, Qt5 is not present in the package repository for older Ubuntu versions. In Ubuntu 14.x for example, qt5 is not in the repositories. One option is to go to the qt homepage and download the latest qt version from here. Start the installer and select the latest qt-gcc version. A second option is to install qt from the following repositories: `sudo add-apt-repository ppa:beineri/opt-qt571-trusty -y`, `sudo apt-get update -qq`, `sudo apt-get install -qq qt57base; source /opt/qt57/bin/qt57-env.sh`
+* **Arch Linux**: On Arch, just use pacman to update the packages/install Qt. If you selected the default installation, Qt should already be installed.
 
-### Ubuntu 18.x
-On Ubuntu 18, Qt5 can be easily installed using apt:
-* If you don't have these installed already: `sudo apt install git build-essential`
-* `sudo apt install qt5-default`
-* `qmake`
-* `make`
+When Qt is installed, you can use qmake or the QtCreator to build YUView. On the command line you can just use `qmake` and then `make`:
 
-### Ubuntu 16.x
-On Ubuntu 16.04, Qt5 can be easily installed using the apt install tool:
-* If you don't have these installed already: `sudo apt install git build-essential`
-* `sudo apt install qt5-default libqt5opengl5-dev`.
-* `qmake`
-* `make`
+    mkdir build
+    cd build
+    qmake ../YUView.pro
+    make -j 8
 
-### Ubuntu 14.x
-Unfortunately, qt5 is not present in the package repository for older Ubuntu versions. In Ubuntu 14.x for example, qt5 is not in the repositories. One option is to go to the qt homepage and download the latest qt version from here. Start the installer and select the latest qt-gcc version. A second option is to install qt from the following repositories:
-* `sudo add-apt-repository ppa:beineri/opt-qt571-trusty -y`
-* `sudo apt-get update -qq`
-* `sudo apt-get install -qq qt57base; source /opt/qt57/bin/qt57-env.sh`
-
-## Arch Linux
-
-On Arch, just use pacman to update the packages/install Qt and compilation should work using `qmake` and `make`. If you selected the default installation, Qt should already be installed.
+Using the creator, just open the _YUView.pro_ file, configure the project to use a compiler (Qt should auto detect gcc) and hit the build button.  Additionally, you can install the program running `sudo make install`. This will also install a desktop entry.
 
 # Hints
 
