@@ -1,6 +1,6 @@
 If you want to compile YUView from source, here is a short how-to. We use qmake for the project so there is actually not much to consider when compiling the sources. Qt should take care of everything necessary to generate the executable. However, here is a short introduction for the supported platforms.
 
-> **Note**
+> :information_source: 
 > In-tree builds are discouraged because they just result in chaos when the build files and source files are mixed in the directories. So please create a folder to compile in. Usually I create a `build` folder in the YUView sources root folder and build in there. But any empty folder anywhere else will also work.
 
 ## Requirements
