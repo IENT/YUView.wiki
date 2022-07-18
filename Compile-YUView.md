@@ -13,8 +13,11 @@ On windows you will have to install Qt and a compiler. We use the Visual Studio 
     mkdir build
     cd build
     C:\Qt\somewhere\qtbase\bin\qmake.exe YUView.pro
+
+Now the build files should be created. Start the build by executing one of these commands:
+
     nmake  # For visual studio
-    jom    # The much faster parallel nmake tool
+    jom    # The much faster parallel nmake alternative (must be downloaded separately)
     make   # For MinGW
 
 ### QtCreator
@@ -96,7 +99,7 @@ The following `launch.json` configuration uses a qt5 native file to decorate Qt 
 
 # MAC OS
 
-On MacOS, compilation is simple as well. You need to install XCode (from the app store) as well as Qt (from the Qt Download page or install it through homebrew). Now you can open the _YUView.pro_ file using the QtCreator, hit configure and build YUView. Alternatively, compilation also works from the command line:
+On MacOS, compilation is simple as well. You need to install XCode (from the app store) as well as Qt (from the Qt Download page or install it through homebrew). Now you can open the _YUView.pro_ file using the QtCreator, hit configure and build YUView. Alternatively, compilation also works from the command line. So, assuming you are in the YUView folder that you checked out:
 
     mkdir build
     cd build
@@ -114,7 +117,7 @@ Unfortunately, it depends a little on your distribution how to obtain Qt. Here a
 * **Ubuntu 14**: Unfortunately, Qt5 is not present in the package repository for older Ubuntu versions. In Ubuntu 14.x for example, qt5 is not in the repositories. One option is to go to the qt homepage and download the latest qt version from here. Start the installer and select the latest qt-gcc version. A second option is to install qt from the following repositories: `sudo add-apt-repository ppa:beineri/opt-qt571-trusty -y`, `sudo apt-get update -qq`, `sudo apt-get install -qq qt57base; source /opt/qt57/bin/qt57-env.sh`
 * **Arch Linux**: On Arch, just use pacman to update the packages/install Qt. If you selected the default installation, Qt should already be installed.
 
-When Qt is installed, you can use qmake or the QtCreator to build YUView. On the command line you can just use `qmake` and then `make`:
+When Qt is installed, you can use qmake or the QtCreator to build YUView. On the command line you can just use `qmake` and then `make`. So, assuming you are in the YUView folder that you checked out:
 
     mkdir build
     cd build
