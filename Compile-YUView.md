@@ -32,6 +32,8 @@ One more option is to let qmake create a visual studio project file for you:
     cd build
     qmake.exe -tp vc -r ../YUView.pro
 
+Open the 2 projects YUView and YUViewLib in Visual Studio, open the property settings of theses 2 projects respectively, switch to configuration property - general, select ISO C++17 standard (/std:c++17) for the C++ language standard, selects ISO C17 (2018) standard (/std:c17) for C language stardard. Then switch to C/C++ - output file of the YUViewLib project, and set the object file name to "$(IntDir)%(RelativeDir)".
+
 You can then open it in Visual Studio or alternatively build using msbuild
 
     msbuild /p:Configuration=Release
