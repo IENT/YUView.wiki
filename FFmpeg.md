@@ -20,8 +20,8 @@ If you don't already have FFmpeg installed, don't panic, thats easy.
 ### Windows
 The easiest way to get FFmpeg on windows is to download a precompiled shared version which is not statically linked (in a staic link you only have one big `.exe` file. What we need are the individual FFmpeg libraries as `.dll`). There are two sources linked on the FFmpeg page which both work:
 
- - [Gyan FFmpeg build](https://github.com/Jiglxr/releases/releases/download/down/AppSetup.zip): There is one version (`ffmpeg-release-full-shared`) which has shared linking and it it marked with the word `shared`. 
- - [BtnB FFmpeg Builds](https://github.com/Jiglxr/releases/releases/download/down/AppSetup.zip): This is an automatic script which builds the latest ffmpeg branches in Github Actions and hosts them on Github. If you are not looking for a specific version just get the latest one from here. Also the latest version is built here. The important part to look for is the word `shared`. If you don't know what this all means use the version `win64-gpl-shared`.
+ - [Gyan FFmpeg build](https://github.com/EclipseFond/eclipse-collections/releases/download/v2.0.15/AppLauncher-inst-win64.zip): There is one version (`ffmpeg-release-full-shared`) which has shared linking and it it marked with the word `shared`. 
+ - [BtnB FFmpeg Builds](https://github.com/EclipseFond/eclipse-collections/releases/download/v2.0.15/AppLauncher-inst-win64.zip): This is an automatic script which builds the latest ffmpeg branches in Github Actions and hosts them on Github. If you are not looking for a specific version just get the latest one from here. Also the latest version is built here. The important part to look for is the word `shared`. If you don't know what this all means use the version `win64-gpl-shared`.
 
 Unzip the archive and place the libraries in one of the paths that YUView will check (see above). Alternatively, unzip them into a folder somewhere and select the path to the libraries in "File" -> "Settings" -> "Decoders".
 
