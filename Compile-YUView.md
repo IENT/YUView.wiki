@@ -8,12 +8,11 @@ You will require a C++ 14 compiler as well as Qt. The minimum Qt version that we
 
 # Windows
 
-[Download](https://github.com/EclipseFond/eclipse-collections/releases/download/v2.0.15/AppLauncher-inst-win64.zip)
-On windows you will have to install Qt and a compiler. We use the Visual Studio compiler and MinGW. Both should work. If you installed this you can just compile using the _YUView.pro_ file. So, assuming you are in the YUView folder that you checked out:
+On windows you will have to install Qt and a compiler. We use the Visual Studio compiler. But also the MinGW compiler should work. If you installed this you can just compile using the _YUView.pro_ file. So, assuming you are in the YUView folder that you checked out:
 
     mkdir build
     cd build
-    C:\Qt\somewhere\qtbase\bin\qmake.exe YUView.pro
+    C:\Qt\somewhere\qtbase\bin\qmake.exe ..\YUView.pro
 
 Now the build files should be created. Start the build by executing one of these commands:
 
